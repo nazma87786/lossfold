@@ -59,12 +59,13 @@ export async function startRuntime() {
       return owner.read(owner.api.client_encrypt());
     },
     async assess(schedules, ciphertext, rows, detail = false) {
-      const outputCount = detail ? rows * 8 : 4;
+      const mode = detail === 'gaps' ? 2 : detail ? 1 : 0;
+      const outputCount = mode === 2 ? rows * 6 : mode === 1 ? rows * 8 : 4;
       const response = await callEvaluator(worker, 'assess', {
         schedules,
         ciphertext:ciphertext.buffer,
         count:rows,
-        detail,
+        mode,
       });
       const result = new Uint8Array(response.result);
       const stride = ciphertext.byteLength / rows;

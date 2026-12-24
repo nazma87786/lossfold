@@ -181,3 +181,11 @@ input[aria-invalid=true] { border-color:var(--error) }
  .report-rules { padding:0 }.footer { flex-direction:column }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important;scroll-behavior:auto!important } }
+.gap-detail { margin-top:14px;padding-top:11px;border-top:1px solid var(--line) }
+.gap-detail h4 { font-size:13px;margin-bottom:6px }
+.gap-table { width:100%;border-collapse:collapse;font-size:12px }
+.gap-table th,.gap-table td { padding:5px 0;border-bottom:1px solid var(--line);text-align:right }
+.gap-table th:first-child { text-align:left }
+.gap-table thead th { color:var(--muted);font-weight:680 }
+.gap-table tbody th { color:var(--muted);font-weight:520 }
+.gap-table td { font-family:var(--mono) }

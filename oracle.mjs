@@ -38,3 +38,16 @@ export function assertEqual(a, b, message) {
     throw new Error(message + ' actual ' + JSON.stringify(a) + ' expected ' + JSON.stringify(b));
   }
 }
+
+export function expectedGaps(loss, policyPair) {
+  const counts = policyPair.map(([deductible, first, firstLimit, second, secondLimit]) => {
+    const gaps = [0, 0, 0];
+    for (let point = deductible; point < loss; point++) {
+      if (point < first) gaps[0]++;
+      else if (point >= second + secondLimit) gaps[2]++;
+      else if (point >= first + firstLimit && point < second) gaps[1]++;
+    }
+    return gaps;
+  });
+  return counts[0].flatMap((value, index) => [value, counts[1][index]]);
+}

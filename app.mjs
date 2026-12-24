@@ -3,7 +3,7 @@ import {
   validateSchedule, validateScenarios, coverageIntervals, committeeReport,
 } from './model.mjs';
 import { startRuntime } from './runtime.mjs';
-import { expectedSummary, expectedDetail } from './oracle.mjs';
+import { expectedSummary, expectedDetail, expectedGaps } from './oracle.mjs';
 
 const byId = id => document.getElementById(id);
 const scheduleFields = byId('schedule-fields');
@@ -362,7 +362,7 @@ async function run() {
   }
 }
 
-function showDetail(actual, scenario, unit) {
+function showDetail({waterfall:actual, gaps}, scenario, unit) {
   const chart = element('div',undefined,'waterfalls');
   const annotation = element('p','Select a waterfall segment to read its amount.','waterfall-focus');
   annotation.setAttribute('role','status');
@@ -404,7 +404,28 @@ function showDetail(actual, scenario, unit) {
   const delta = retained + uncovered - nextRetained - nextUncovered;
   const verdict = delta > 0 ? 'Improved' : delta < 0 ? 'Worsened' : 'Unchanged';
   const label = element('p',verdict + ' · ' + scenario.name + ' · ' + formatAmount(scenario.loss,unit) + ' modelled loss','detail-verdict');
-  byId('detail-output').replaceChildren(label,chart,annotation);
+  const gapSection = element('section',undefined,'gap-detail');
+  const title = element('h4','Where the loss goes uncovered');
+  const gapTable = element('table',undefined,'gap-table');
+  const header = element('thead');
+  const headerRow = element('tr');
+  for (const name of ['Uninsured band', ...policyNames]) {
+    const cell = element('th',name);
+    cell.scope = 'col';
+    headerRow.append(cell);
+  }
+  header.append(headerRow);
+  const rows = element('tbody');
+  ['Below layer 1','Between layers','Above layer 2'].forEach((band,index) => {
+    const row = element('tr');
+    const caption = element('th',band);
+    caption.scope = 'row';
+    row.append(caption,...gaps.slice(index * 2,index * 2 + 2).map(value => element('td',formatAmount(value,unit))));
+    rows.append(row);
+  });
+  gapTable.append(header,rows);
+  gapSection.append(title,gapTable);
+  byId('detail-output').replaceChildren(label,chart,annotation,gapSection);
 }
 
 async function inspect(index) {
@@ -422,9 +443,12 @@ async function inspect(index) {
     if (!details.has(index)) {
       const stride = sealedBatch.ciphertext.length / inputs.scenarios.length;
       const ciphertext = sealedBatch.ciphertext.slice(index * stride,(index + 1) * stride);
-      const {values} = await runtime.assess(inputs.schedules,ciphertext,1,true);
-      checkOpened(values, expectedDetail(scenario.loss,inputs.schedules));
-      details.set(index,values);
+      const {values:waterfall} = await runtime.assess(inputs.schedules,ciphertext,1,true);
+      const {values:gaps} = await runtime.assess(inputs.schedules,ciphertext,1,'gaps');
+      checkOpened(waterfall, expectedDetail(scenario.loss,inputs.schedules));
+      checkOpened(gaps, expectedGaps(scenario.loss,inputs.schedules));
+      checkOpened([gaps[0] + gaps[2] + gaps[4],gaps[1] + gaps[3] + gaps[5]], [waterfall[3],waterfall[7]]);
+      details.set(index,{waterfall,gaps});
     }
     showDetail(details.get(index),scenario,inputs.unit);
     byId('detail-status').textContent = 'Loss split checked in this browser.';
@@ -447,7 +471,7 @@ async function sensitivity() {
   const losses = inputs.scenarios.map(scenario => scenario.loss);
   setBusy(true);
   byId('sensitivity-output').hidden = true;
-  byId('sensitivity-status').textContent = 'Repricing loaded ciphertexts…';
+  byId('sensitivity-status').textContent = 'Testing extra cover on the sealed losses…';
   try {
     const {values} = await runtime.assess(pair,sealedBatch.ciphertext,losses.length);
     checkOpened(values,expectedSummary(losses,pair));
