@@ -9,12 +9,13 @@
         "Navigation, unassessed exports blocked, six scenario cap",
         "Invalid schedule, fractional loss and duplicate name blocked before WASM",
         "Both WASM binaries loaded and matched 34/31 with counts 3/2/1",
+        "Public gap inspection, encrypted sensitivity, optional committee direction and removal",
         "Scenario picker, numeric waterfall, interactive segment, both JSON exports",
         "Schedule edit invalidates results, revised schedule and USD scale rerun",
         "Add and remove, low-cohort disclosure block, zero loss, safe rendering of labels",
         "Method disclosure toggles and layout fits viewport"
       ],
-      "firstRunMs": 1986,
+      "firstRunMs": 1999,
       "pageErrors": [],
       "assets": [
         {
@@ -28,8 +29,9 @@
       ],
       "accessibility": [],
       "external": [
+        "http://127.0.0.1:8776/#top",
         "http://127.0.0.1:8776/LossFold.pdf",
-        "http://127.0.0.1:8776/feasibility-evidence.zip",
+        "http://127.0.0.1:8776/release-evidence.json",
         "https://github.com/nazma87786/lossfold"
       ]
     },
@@ -40,12 +42,13 @@
         "Navigation, unassessed exports blocked, six scenario cap",
         "Invalid schedule, fractional loss and duplicate name blocked before WASM",
         "Both WASM binaries loaded and matched 34/31 with counts 3/2/1",
+        "Public gap inspection, encrypted sensitivity, optional committee direction and removal",
         "Scenario picker, numeric waterfall, interactive segment, both JSON exports",
         "Schedule edit invalidates results, revised schedule and USD scale rerun",
         "Add and remove, low-cohort disclosure block, zero loss, safe rendering of labels",
         "Method disclosure toggles and layout fits viewport"
       ],
-      "firstRunMs": 1978,
+      "firstRunMs": 1973,
       "pageErrors": [],
       "assets": [
         {
@@ -59,8 +62,9 @@
       ],
       "accessibility": [],
       "external": [
+        "http://127.0.0.1:8776/#top",
         "http://127.0.0.1:8776/LossFold.pdf",
-        "http://127.0.0.1:8776/feasibility-evidence.zip",
+        "http://127.0.0.1:8776/release-evidence.json",
         "https://github.com/nazma87786/lossfold"
       ]
     }
@@ -77,10 +81,10 @@
       "timing": [
         {
           "session": 1,
-          "clientLoadMs": 2,
-          "keyMs": 169.80000001192093,
-          "workerInitMs": 34.79999999701977,
-          "workerInitInternalMs": 28.799999997019768,
+          "clientLoadMs": 2.6000000089406967,
+          "keyMs": 172.8999999910593,
+          "workerInitMs": 34.8999999910593,
+          "workerInitInternalMs": 29.5,
           "keyBytes": 56950788,
           "evaluatorExports": [
             "memory",
@@ -95,9 +99,9 @@
               "label": "configured comparison",
               "rows": 6,
               "encryptMs": 0,
-              "workerMs": 1593.7999999970198,
-              "roundTripMs": 1593.7999999970198,
-              "openMs": 0.29999999701976776,
+              "workerMs": 1592.4000000059605,
+              "roundTripMs": 1592.4000000059605,
+              "openMs": 0.20000000298023224,
               "inputBytes": 41616,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -106,92 +110,8 @@
               "label": "schedule edits on the same ciphertext",
               "rows": 6,
               "encryptMs": 0,
-              "workerMs": 1589.1000000089407,
-              "roundTripMs": 1589.1000000089407,
-              "openMs": 0,
-              "inputBytes": 41616,
-              "resultBytes": 27744,
-              "wasmMemory": 115277824
-            },
-            {
-              "label": "selected scenario detail",
-              "rows": 3,
-              "encryptMs": 0.09999999403953552,
-              "workerMs": 1579.1000000089407,
-              "roundTripMs": 1579.2000000029802,
-              "openMs": 0.19999998807907104,
-              "inputBytes": 20808,
-              "resultBytes": 166464,
-              "wasmMemory": 115277824
-            },
-            {
-              "label": "complete domain detail",
-              "rows": 16,
-              "encryptMs": 0.20000000298023224,
-              "workerMs": 8442.10000000894,
-              "roundTripMs": 8442.29999999702,
-              "openMs": 0.699999988079071,
-              "inputBytes": 110976,
-              "resultBytes": 887808,
-              "wasmMemory": 115277824
-            },
-            {
-              "label": "complete domain portfolio",
-              "rows": 16,
-              "encryptMs": 0.30000001192092896,
-              "workerMs": 4230.5,
-              "roundTripMs": 4230.699999988079,
-              "openMs": 0.09999999403953552,
-              "inputBytes": 110976,
-              "resultBytes": 27744,
-              "wasmMemory": 115277824
-            },
-            {
-              "label": "maximum portfolio total",
-              "rows": 16,
-              "encryptMs": 0.20000000298023224,
-              "workerMs": 4247.0999999940395,
-              "roundTripMs": 4247.300000011921,
-              "openMs": 0.09999999403953552,
-              "inputBytes": 110976,
-              "resultBytes": 27744,
-              "wasmMemory": 115277824
-            }
-          ]
-        },
-        {
-          "session": 2,
-          "clientLoadMs": 2.2000000029802322,
-          "keyMs": 148.5,
-          "workerInitMs": 30.400000005960464,
-          "workerInitInternalMs": 26.600000008940697,
-          "keyBytes": 56950788,
-          "evaluatorExports": [
-            "memory",
-            "__getrandom_v03_custom",
-            "assess",
-            "evaluator_start",
-            "packet",
-            "packet_len"
-          ],
-          "batches": [
-            {
-              "label": "configured comparison",
-              "rows": 6,
-              "encryptMs": 0,
-              "workerMs": 1622.7999999970198,
-              "roundTripMs": 1623.0999999940395,
-              "openMs": 0.10000000894069672,
-              "inputBytes": 41616,
-              "resultBytes": 27744,
-              "wasmMemory": 115277824
-            },
-            {
-              "label": "schedule edits on the same ciphertext",
-              "rows": 6,
-              "encryptMs": 0,
-              "workerMs": 1586.4000000059605,
-              "roundTripMs": 1586.5,
+              "workerMs": 1583.2000000029802,
+              "roundTripMs": 1583.2999999970198,
               "openMs": 0,
               "inputBytes": 41616,
               "resultBytes": 27744,
@@ -201,8 +121,8 @@
               "label": "selected scenario detail",
               "rows": 3,
               "encryptMs": 0.10000000894069672,
-              "workerMs": 1592,
-              "roundTripMs": 1592,
+              "workerMs": 1578.3999999910593,
+              "roundTripMs": 1578.5,
               "openMs": 0.20000000298023224,
               "inputBytes": 20808,
               "resultBytes": 166464,
@@ -211,10 +131,10 @@
             {
               "label": "complete domain detail",
               "rows": 16,
-              "encryptMs": 0.20000000298023224,
-              "workerMs": 8468.29999999702,
-              "roundTripMs": 8468.29999999702,
-              "openMs": 0.3999999910593033,
+              "encryptMs": 0.19999998807907104,
+              "workerMs": 8445.5,
+              "roundTripMs": 8445.59999999404,
+              "openMs": 0.699999988079071,
               "inputBytes": 110976,
               "resultBytes": 887808,
               "wasmMemory": 115277824
@@ -223,9 +143,9 @@
               "label": "complete domain portfolio",
               "rows": 16,
               "encryptMs": 0.20000000298023224,
-              "workerMs": 4248.20000000298,
-              "roundTripMs": 4248.300000011921,
-              "openMs": 0.19999998807907104,
+              "workerMs": 4232.4000000059605,
+              "roundTripMs": 4232.5,
+              "openMs": 0,
               "inputBytes": 110976,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -234,9 +154,9 @@
               "label": "maximum portfolio total",
               "rows": 16,
               "encryptMs": 0.20000000298023224,
-              "workerMs": 4250.5,
-              "roundTripMs": 4250.5,
-              "openMs": 0,
+              "workerMs": 4235.5999999940395,
+              "roundTripMs": 4235.79999999702,
+              "openMs": 0.09999999403953552,
               "inputBytes": 110976,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -244,11 +164,11 @@
           ]
         },
         {
-          "session": 3,
-          "clientLoadMs": 2.2000000029802322,
-          "keyMs": 148.20000000298023,
-          "workerInitMs": 31.799999997019768,
-          "workerInitInternalMs": 28.100000008940697,
+          "session": 2,
+          "clientLoadMs": 2.6000000089406967,
+          "keyMs": 148.09999999403954,
+          "workerInitMs": 30.799999997019768,
+          "workerInitInternalMs": 28.19999998807907,
           "keyBytes": 56950788,
           "evaluatorExports": [
             "memory",
@@ -263,9 +183,9 @@
               "label": "configured comparison",
               "rows": 6,
               "encryptMs": 0,
-              "workerMs": 1610.5,
-              "roundTripMs": 1610.6000000089407,
-              "openMs": 0,
+              "workerMs": 1605.7999999970198,
+              "roundTripMs": 1606,
+              "openMs": 0.09999999403953552,
               "inputBytes": 41616,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -274,8 +194,8 @@
               "label": "schedule edits on the same ciphertext",
               "rows": 6,
               "encryptMs": 0,
-              "workerMs": 1591.300000011921,
-              "roundTripMs": 1591.4000000059605,
+              "workerMs": 1595.5,
+              "roundTripMs": 1595.5,
               "openMs": 0,
               "inputBytes": 41616,
               "resultBytes": 27744,
@@ -285,8 +205,8 @@
               "label": "selected scenario detail",
               "rows": 3,
               "encryptMs": 0,
-              "workerMs": 1593.0999999940395,
-              "roundTripMs": 1593.300000011921,
+              "workerMs": 1590.699999988079,
+              "roundTripMs": 1590.9000000059605,
               "openMs": 0,
               "inputBytes": 20808,
               "resultBytes": 166464,
@@ -295,10 +215,10 @@
             {
               "label": "complete domain detail",
               "rows": 16,
-              "encryptMs": 0.30000001192092896,
-              "workerMs": 8509.5,
-              "roundTripMs": 8509.59999999404,
-              "openMs": 0.29999999701976776,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 8494.5,
+              "roundTripMs": 8494.60000000894,
+              "openMs": 0.4000000059604645,
               "inputBytes": 110976,
               "resultBytes": 887808,
               "wasmMemory": 115277824
@@ -306,9 +226,9 @@
             {
               "label": "complete domain portfolio",
               "rows": 16,
-              "encryptMs": 0.20000000298023224,
-              "workerMs": 4248.9000000059605,
-              "roundTripMs": 4249.0999999940395,
+              "encryptMs": 0.29999999701976776,
+              "workerMs": 4252.699999988079,
+              "roundTripMs": 4252.79999999702,
               "openMs": 0,
               "inputBytes": 110976,
               "resultBytes": 27744,
@@ -317,10 +237,94 @@
             {
               "label": "maximum portfolio total",
               "rows": 16,
-              "encryptMs": 0.09999999403953552,
-              "workerMs": 4248.79999999702,
-              "roundTripMs": 4248.79999999702,
+              "encryptMs": 0.29999999701976776,
+              "workerMs": 4244,
+              "roundTripMs": 4244.100000008941,
               "openMs": 0,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            }
+          ]
+        },
+        {
+          "session": 3,
+          "clientLoadMs": 2.5999999940395355,
+          "keyMs": 148.40000000596046,
+          "workerInitMs": 32.19999998807907,
+          "workerInitInternalMs": 29.400000005960464,
+          "keyBytes": 56950788,
+          "evaluatorExports": [
+            "memory",
+            "__getrandom_v03_custom",
+            "assess",
+            "evaluator_start",
+            "packet",
+            "packet_len"
+          ],
+          "batches": [
+            {
+              "label": "configured comparison",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1618.2999999970198,
+              "roundTripMs": 1618.2999999970198,
+              "openMs": 0,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "schedule edits on the same ciphertext",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1602.7999999970198,
+              "roundTripMs": 1602.8999999910593,
+              "openMs": 0,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "selected scenario detail",
+              "rows": 3,
+              "encryptMs": 0.09999999403953552,
+              "workerMs": 1597.699999988079,
+              "roundTripMs": 1597.7999999970198,
+              "openMs": 0.10000000894069672,
+              "inputBytes": 20808,
+              "resultBytes": 166464,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain detail",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 8537.60000000894,
+              "roundTripMs": 8537.79999999702,
+              "openMs": 0.3999999910593033,
+              "inputBytes": 110976,
+              "resultBytes": 887808,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain portfolio",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4266.4000000059605,
+              "roundTripMs": 4266.5999999940395,
+              "openMs": 0,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "maximum portfolio total",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4266.0999999940395,
+              "roundTripMs": 4266.29999999702,
+              "openMs": 0.20000000298023224,
               "inputBytes": 110976,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -573,10 +577,10 @@
       "timing": [
         {
           "session": 1,
-          "clientLoadMs": 1.9000000059604645,
-          "keyMs": 173.3999999910593,
-          "workerInitMs": 38.79999999701977,
-          "workerInitInternalMs": 33.3999999910593,
+          "clientLoadMs": 2.2999999970197678,
+          "keyMs": 173.6000000089407,
+          "workerInitMs": 34.70000000298023,
+          "workerInitInternalMs": 29.5,
           "keyBytes": 56950788,
           "evaluatorExports": [
             "memory",
@@ -591,8 +595,8 @@
               "label": "configured comparison",
               "rows": 6,
               "encryptMs": 0,
-              "workerMs": 1611.699999988079,
-              "roundTripMs": 1611.9000000059605,
+              "workerMs": 1608.1000000089407,
+              "roundTripMs": 1608.300000011921,
               "openMs": 0.29999999701976776,
               "inputBytes": 41616,
               "resultBytes": 27744,
@@ -602,9 +606,9 @@
               "label": "schedule edits on the same ciphertext",
               "rows": 6,
               "encryptMs": 0,
-              "workerMs": 1595.7000000029802,
-              "roundTripMs": 1595.7999999970198,
-              "openMs": 0.10000000894069672,
+              "workerMs": 1596.9000000059605,
+              "roundTripMs": 1597,
+              "openMs": 0.09999999403953552,
               "inputBytes": 41616,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -613,9 +617,9 @@
               "label": "selected scenario detail",
               "rows": 3,
               "encryptMs": 0.09999999403953552,
-              "workerMs": 1590.4000000059605,
-              "roundTripMs": 1590.5,
-              "openMs": 0.20000000298023224,
+              "workerMs": 1593.5999999940395,
+              "roundTripMs": 1593.7000000029802,
+              "openMs": 0.10000000894069672,
               "inputBytes": 20808,
               "resultBytes": 166464,
               "wasmMemory": 115277824
@@ -624,8 +628,8 @@
               "label": "complete domain detail",
               "rows": 16,
               "encryptMs": 0.29999999701976776,
-              "workerMs": 8493.10000000894,
-              "roundTripMs": 8493.10000000894,
+              "workerMs": 8496,
+              "roundTripMs": 8496.10000000894,
               "openMs": 0.6000000089406967,
               "inputBytes": 110976,
               "resultBytes": 887808,
@@ -634,9 +638,9 @@
             {
               "label": "complete domain portfolio",
               "rows": 16,
-              "encryptMs": 0.29999999701976776,
-              "workerMs": 4327.5,
-              "roundTripMs": 4327.70000000298,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4246,
+              "roundTripMs": 4246.20000000298,
               "openMs": 0,
               "inputBytes": 110976,
               "resultBytes": 27744,
@@ -646,9 +650,9 @@
               "label": "maximum portfolio total",
               "rows": 16,
               "encryptMs": 0.29999999701976776,
-              "workerMs": 4272.20000000298,
-              "roundTripMs": 4272.20000000298,
-              "openMs": 0.09999999403953552,
+              "workerMs": 4249.79999999702,
+              "roundTripMs": 4250,
+              "openMs": 0,
               "inputBytes": 110976,
               "resultBytes": 27744,
               "wasmMemory": 115277824
@@ -1700,7 +1704,7 @@
       }
     ]
   },
-  "releaseAudit": [
+  "earlierControlAudit": [
     {
       "label": "desktop",
       "blocked": [

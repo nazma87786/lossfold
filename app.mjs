@@ -99,8 +99,9 @@ function refreshControls() {
     input.disabled = busy;
   }
   byId('add').disabled = busy || rows.length >= MAX_SCENARIOS;
-  byId('scenario-select').disabled = busy;
-  byId('inspect').disabled = busy || !result;
+  for (const button of byId('case-strip').querySelectorAll('button')) button.disabled = busy;
+  byId('sensitivity').disabled = busy || !result?.sensitivityTerms;
+  byId('include-direction').disabled = busy || !result?.report;
   byId('worksheet').disabled = busy || !result;
   byId('report').disabled = busy || !result?.report;
 }
@@ -140,18 +141,26 @@ function chartTrack(segments, max, onSelect) {
 }
 
 function drawMaps(schedules) {
+  byId('map-focus').textContent = 'Select a band to inspect its attachments.';
   const drawings = schedules.map((policy, index) => {
     const row = element('div', undefined, 'map-row');
     row.append(element('span', policyNames[index], 'map-name'));
     if (validateSchedule(policy)) {
-      row.append(element('span', 'Check schedule fields', 'map-invalid'));
+      row.append(element('span', 'Invalid terms', 'map-invalid'));
     } else {
       const items = coverageIntervals(policy);
       const names = {retained:'Deductible',one:'Layer 1',two:'Layer 2',gap:'Uncovered'};
-      const graph = chartTrack(items.map(([tone,size]) => [tone,size,names[tone] + ' · ' + size + ' units']), MAX_LOSS);
-      graph.setAttribute('role','img');
-      graph.setAttribute('aria-label', items.filter(([,size]) => size > 0)
-        .map(([tone,size]) => names[tone] + ' ' + size).join(', '));
+      let start = 0;
+      const bands = items.map(([tone,size]) => {
+        const range = start + '–' + (start + size);
+        start += size;
+        return [tone,size,policyNames[index] + ' · ' + names[tone] + ' · ' + range + ' units'];
+      });
+      const graph = chartTrack(bands, MAX_LOSS, selection => {
+        byId('map-focus').textContent = selection;
+      });
+      graph.setAttribute('role','group');
+      graph.setAttribute('aria-label',policyNames[index] + ' coverage bands');
       row.append(graph);
     }
     return row;
@@ -184,11 +193,16 @@ function invalidate() {
   byId('report-preview').hidden = true;
   byId('report-preview').replaceChildren();
   byId('report-empty').hidden = false;
-  byId('report-empty').textContent = 'Available after a completed run of at least four scenarios.';
+  byId('report-empty').textContent = 'Run at least four cases to prepare an extract.';
+  byId('case-strip').replaceChildren();
+  byId('include-direction').checked = false;
+  byId('sensitivity-output').hidden = true;
+  byId('sensitivity-output').textContent = '';
+  byId('sensitivity-status').textContent = '';
   byId('detail-output').replaceChildren();
   byId('export-status').textContent = '';
   showMessage('run-error','');
-  if (stale) byId('run-status').textContent = 'Inputs changed. Run the comparison to refresh the results.';
+  if (stale) byId('run-status').textContent = 'Losses or terms changed. Re-evaluate before releasing results.';
   refreshControls();
 }
 
@@ -207,7 +221,7 @@ function restore() {
   invalidate();
   showValidation(sample);
   drawMaps(sample.schedules);
-  byId('run-status').textContent = 'Example loaded. Scenario values and keys stay in this browser.';
+  byId('run-status').textContent = 'Sample loss book restored.';
 }
 
 function checkOpened(actual, expected) {
@@ -233,9 +247,11 @@ function renderExposure() {
   byId('exposure-bars').replaceChildren(...bars);
   const difference = summary[0] - summary[1];
   byId('exposure-summary').textContent = difference === 0
-    ? 'Portfolio exposure is unchanged.'
-    : (difference > 0 ? 'The proposal reduces exposure by ' : 'The proposal increases exposure by ')
-      + formatAmount(Math.abs(difference),inputs.unit) + '.';
+    ? 'Total is unchanged. Check whether individual cases still shift.'
+    : 'Protocol retains '
+      + formatAmount(Math.abs(difference),inputs.unit)
+      + (difference > 0 ? ' less. ' : ' more. ')
+      + summary[2] + ' of ' + inputs.scenarios.length + ' cases worsen.';
 
   const changed = [summary[3],summary[2],inputs.scenarios.length-summary[2]-summary[3]];
   byId('distribution-counts').replaceChildren(...changed.map((value,index) => {
@@ -245,30 +261,60 @@ function renderExposure() {
   }));
 }
 
+function drawCaseStrip() {
+  const {scenarios, unit} = result.inputs;
+  const ordered = scenarios.map((scenario,index) => ({...scenario,index}))
+    .sort((a,b) => b.loss-a.loss);
+  const buttons = ordered.map(({name,loss,index}) => {
+    const button = element('button',undefined,'case-choice');
+    button.type = 'button';
+    button.dataset.case = index;
+    button.setAttribute('aria-pressed','false');
+    const bar = element('em');
+    bar.setAttribute('aria-hidden','true');
+    bar.style.width = (100 * loss / MAX_LOSS) + '%';
+    button.append(element('strong',formatAmount(loss,unit)),element('span',name),bar);
+    return button;
+  });
+  byId('case-strip').replaceChildren(...buttons);
+}
+
+function committeePayload() {
+  if (!result?.report) return null;
+  const [baseline, proposed] = result.summary;
+  const direction = proposed < baseline ? 'lower' : proposed > baseline ? 'higher' : 'unchanged';
+  return byId('include-direction').checked
+    ? {...result.report, totalExposureDirection:direction}
+    : {...result.report};
+}
+
+function drawCommittee() {
+  const payload = committeePayload();
+  if (!payload) {
+    byId('report-empty').textContent = 'The committee extract needs at least four cases.';
+    return;
+  }
+  const {scenarios, improved, worsened, unchanged, totalExposureDirection} = payload;
+  const fields = [['Cases',scenarios],['Improved',improved],['Worsened',worsened],['Unchanged',unchanged]];
+  if (totalExposureDirection) fields.push(['Total exposure',totalExposureDirection]);
+  byId('report-preview').replaceChildren(...fields.map(([label,value]) => {
+    const row = element('div');
+    row.append(element('dt',label),element('dd',String(value)));
+    return row;
+  }));
+  byId('report-empty').hidden = true;
+  byId('report-preview').hidden = false;
+}
+
 function renderAnalysis() {
   renderExposure();
-  byId('scenario-select').replaceChildren(...result.inputs.scenarios.map(({name},index) => {
-    const option = element('option',name);
-    option.value = index;
-    return option;
-  }));
-  byId('detail-status').textContent = 'Choose a scenario to open its encrypted waterfall.';
+  drawCaseStrip();
+  byId('detail-status').textContent = 'Select a case to open its payout and retained-loss split.';
   byId('detail-output').replaceChildren();
-
-  if (result.report) {
-    const {scenarios, improved, worsened, unchanged} = result.report;
-    const fields = [['Scenarios assessed',scenarios],['Improved',improved],['Worsened',worsened],['Unchanged',unchanged]];
-    byId('report-preview').replaceChildren(...fields.map(([label,value]) => {
-      const row = element('div');
-      row.append(element('dt',label),element('dd',String(value)));
-      return row;
-    }));
-    byId('report-empty').hidden = true;
-    byId('report-preview').hidden = false;
-  } else {
-    byId('report-empty').textContent = 'Add more scenarios and rerun to create a committee brief.';
-  }
-
+  drawCommittee();
+  byId('sensitivity-status').textContent = result.sensitivityTerms
+    ? 'Tests the upper layer without changing the stored schedule.'
+    : 'Layer 2 already reaches the 15-unit model boundary.';
   byId('empty-analysis').hidden = true;
   byId('result').hidden = false;
   byId('verified').hidden = false;
@@ -284,7 +330,7 @@ async function run() {
 
   invalidate();
   setBusy(true);
-  byId('run-status').textContent = 'Preparing Primus encryption…';
+  byId('run-status').textContent = 'Starting the local FHE session…';
   try {
     runtime ||= await startRuntime();
     const losses = inputs.scenarios.map(scenario => scenario.loss);
@@ -292,17 +338,19 @@ async function run() {
     if (sealedBatch?.key !== key) {
       sealedBatch = {key, ciphertext:runtime.seal(losses)};
     }
-    byId('run-status').textContent = 'Evaluating encrypted portfolio…';
+    byId('run-status').textContent = 'Computing on sealed losses…';
     const {values, milliseconds} = await runtime.assess(inputs.schedules,sealedBatch.ciphertext,losses.length);
     checkOpened(values, expectedSummary(losses,inputs.schedules));
+    const extra = inputs.schedules[1].map((value,index) => index === 4 ? value+1 : value);
     result = {
       inputs,
       summary:values,
-      runsInMs:Math.round(milliseconds),
+      details:new Map(),
+      sensitivityTerms:validateSchedule(extra) ? undefined : extra,
       report:losses.length >= MIN_COMMITTEE ? committeeReport(values,losses.length) : null,
     };
     renderAnalysis();
-    byId('run-status').textContent = 'Comparison complete · ' + (milliseconds/1000).toFixed(2) + ' s of encrypted evaluation';
+    byId('run-status').textContent = 'Exposure checked · ' + (milliseconds/1000).toFixed(2) + ' s encrypted run';
   } catch (error) {
     runtime?.dispose();
     runtime = undefined;
@@ -322,8 +370,25 @@ function showDetail(actual, scenario, unit) {
     const amounts = actual.slice(index * 4,index * 4 + 4);
     const heading = element('h4',title);
     const card = element('div',undefined,'waterfall');
-    const segments = amounts.map((amount, component) =>
-      [componentTones[component],amount,componentNames[component] + ' · ' + formatAmount(amount,unit)]);
+    let base = 0;
+    const plot = element('div',undefined,'step-plot');
+    amounts.forEach((amount,component) => {
+      const cell = element('div',undefined,'step-cell');
+      const step = element(amount ? 'button' : 'span',undefined,
+        amount ? 'step-block tone-' + componentTones[component] : 'step-block step-dash');
+      const extent = Math.max(1,scenario.loss);
+      step.style.bottom = Math.min(98,100 * base / extent) + '%';
+      step.style.height = (100 * amount / extent) + '%';
+      base += amount;
+      if (amount) {
+        step.type = 'button';
+        const selection = componentNames[component] + ' · ' + formatAmount(amount,unit);
+        step.setAttribute('aria-label',selection);
+        step.addEventListener('click',() => { annotation.textContent = title + ' · ' + selection; });
+      }
+      cell.append(step);
+      plot.append(cell);
+    });
     const breakdown = element('dl');
     amounts.forEach((amount, component) => {
       const row = element('div');
@@ -332,10 +397,7 @@ function showDetail(actual, scenario, unit) {
       row.append(label,element('dd',formatAmount(amount,unit)));
       breakdown.append(row);
     });
-    const graph = chartTrack(segments,Math.max(1,scenario.loss),selection => {
-      annotation.textContent = title + ' · ' + selection;
-    });
-    card.append(heading,graph,breakdown);
+    card.append(heading,plot,breakdown);
     chart.append(card);
   }
   const [retained,,, uncovered, nextRetained,,, nextUncovered] = actual;
@@ -345,34 +407,62 @@ function showDetail(actual, scenario, unit) {
   byId('detail-output').replaceChildren(label,chart,annotation);
 }
 
-function resetDetail() {
-  byId('detail-output').replaceChildren();
-  byId('detail-status').textContent = 'Open the selected scenario to see its components.';
-}
-
-async function inspect() {
+async function inspect(index) {
   if (busy || !result) return;
-  const index = Number(byId('scenario-select').value);
-  const {inputs} = result;
+  const {inputs,details} = result;
   const scenario = inputs.scenarios[index];
   if (!scenario) return;
+  for (const button of byId('case-strip').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',String(Number(button.dataset.case) === index));
+  }
   setBusy(true);
   byId('detail-output').replaceChildren();
-  byId('detail-status').textContent = 'Evaluating the selected ciphertext…';
+  byId('detail-status').textContent = 'Opening the selected loss ciphertext…';
   try {
-    const stride = sealedBatch.ciphertext.length / inputs.scenarios.length;
-    const ciphertext = sealedBatch.ciphertext.slice(index * stride,(index + 1) * stride);
-    const {values} = await runtime.assess(inputs.schedules,ciphertext,1,true);
-    checkOpened(values, expectedDetail(scenario.loss,inputs.schedules));
-    showDetail(values,scenario,inputs.unit);
-    byId('detail-status').textContent = 'Waterfall opened locally and checked.';
+    if (!details.has(index)) {
+      const stride = sealedBatch.ciphertext.length / inputs.scenarios.length;
+      const ciphertext = sealedBatch.ciphertext.slice(index * stride,(index + 1) * stride);
+      const {values} = await runtime.assess(inputs.schedules,ciphertext,1,true);
+      checkOpened(values, expectedDetail(scenario.loss,inputs.schedules));
+      details.set(index,values);
+    }
+    showDetail(details.get(index),scenario,inputs.unit);
+    byId('detail-status').textContent = 'Loss split checked in this browser.';
   } catch (error) {
     invalidate();
     runtime?.dispose();
     runtime = undefined;
     sealedBatch = undefined;
-    showMessage('run-error',error.message || 'The waterfall could not complete.');
-    byId('run-status').textContent = 'Analysis cleared. Run the comparison again.';
+    showMessage('run-error',error.message || 'The loss split could not be verified.');
+    byId('run-status').textContent = 'Re-evaluate the portfolio to recover.';
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function sensitivity() {
+  if (busy || !result?.sensitivityTerms) return;
+  const {inputs,sensitivityTerms,summary} = result;
+  const pair = [inputs.schedules[1],sensitivityTerms];
+  const losses = inputs.scenarios.map(scenario => scenario.loss);
+  setBusy(true);
+  byId('sensitivity-output').hidden = true;
+  byId('sensitivity-status').textContent = 'Repricing loaded ciphertexts…';
+  try {
+    const {values} = await runtime.assess(pair,sealedBatch.ciphertext,losses.length);
+    checkOpened(values,expectedSummary(losses,pair));
+    if (values[0] !== summary[1]) throw new Error('The control portfolio changed. Re-evaluate the loss book.');
+    const delta = values[0] - values[1];
+    const scenarioCount = values[3];
+    result.sensitivity = {extensionUnits:1,retainedBefore:values[0],retainedAfter:values[1],improved:scenarioCount};
+    byId('sensitivity-output').textContent = delta === 0
+      ? 'The extra limit does not reduce loss in this book.'
+      : formatAmount(delta,inputs.unit) + ' less retained loss · ' + scenarioCount + ' ' + (scenarioCount === 1 ? 'case improves.' : 'cases improve.');
+    byId('sensitivity-output').hidden = false;
+    byId('sensitivity-status').textContent = 'Sensitivity checked. The original comparison remains in the extract.';
+  } catch (error) {
+    result.sensitivity = undefined;
+    byId('sensitivity-status').textContent = error.message || 'Sensitivity failed. The original comparison is still available.';
   } finally {
     setBusy(false);
   }
@@ -397,14 +487,15 @@ function exportWorksheet() {
     inputs:result.inputs,
     exposureUnits:{baseline,proposed},
     outcomes:{improved,worsened,unchanged:result.inputs.scenarios.length-improved-worsened},
+    ...(result.sensitivity ? {layerTwoSensitivity:result.sensitivity} : {}),
   });
   byId('export-status').textContent = 'Private worksheet downloaded. It contains scenario values and policy terms.';
 }
 
 function exportCommittee() {
   if (!result?.report) return;
-  download('lossfold-committee-report.json',result.report);
-  byId('export-status').textContent = 'Committee report downloaded with outcome counts only.';
+  download('lossfold-committee-extract.json',committeePayload());
+  byId('export-status').textContent = 'Committee extract saved with the fields shown in the preview.';
 }
 
 scheduleFields.addEventListener('input',edit);
@@ -431,8 +522,12 @@ scenarioFields.addEventListener('click',event => {
   neighbor.querySelector('input').focus();
 });
 byId('run').addEventListener('click',run);
-byId('scenario-select').addEventListener('change',resetDetail);
-byId('inspect').addEventListener('click',inspect);
+byId('case-strip').addEventListener('click',event => {
+  const selected = event.target.closest('[data-case]');
+  if (selected) inspect(Number(selected.dataset.case));
+});
+byId('sensitivity').addEventListener('click',sensitivity);
+byId('include-direction').addEventListener('change',drawCommittee);
 byId('worksheet').addEventListener('click',exportWorksheet);
 byId('report').addEventListener('click',exportCommittee);
 window.addEventListener('pagehide',event => {
@@ -440,4 +535,4 @@ window.addEventListener('pagehide',event => {
 });
 
 restore();
-byId('run-status').textContent = 'Scenario values and keys stay in this browser.';
+byId('run-status').textContent = 'Loss inputs and keys stay on this device.';
