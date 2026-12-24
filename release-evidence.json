@@ -1,0 +1,1857 @@
+{
+  "browser": "159.0.8154.113",
+  "base": "http://127.0.0.1:8776/",
+  "profiles": [
+    {
+      "name": "desktop",
+      "passed": [
+        "Keyboard skip link, heading and initial render",
+        "Navigation, unassessed exports blocked, six scenario cap",
+        "Invalid schedule, fractional loss and duplicate name blocked before WASM",
+        "Both WASM binaries loaded and matched 34/31 with counts 3/2/1",
+        "Scenario picker, numeric waterfall, interactive segment, both JSON exports",
+        "Schedule edit invalidates results, revised schedule and USD scale rerun",
+        "Add and remove, low-cohort disclosure block, zero loss, safe rendering of labels",
+        "Method disclosure toggles and layout fits viewport"
+      ],
+      "firstRunMs": 1986,
+      "pageErrors": [],
+      "assets": [
+        {
+          "url": "http://127.0.0.1:8776/client.wasm",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:8776/evaluator.wasm",
+          "status": 200
+        }
+      ],
+      "accessibility": [],
+      "external": [
+        "http://127.0.0.1:8776/LossFold.pdf",
+        "http://127.0.0.1:8776/feasibility-evidence.zip",
+        "https://github.com/nazma87786/lossfold"
+      ]
+    },
+    {
+      "name": "mobile-emulation",
+      "passed": [
+        "Keyboard skip link, heading and initial render",
+        "Navigation, unassessed exports blocked, six scenario cap",
+        "Invalid schedule, fractional loss and duplicate name blocked before WASM",
+        "Both WASM binaries loaded and matched 34/31 with counts 3/2/1",
+        "Scenario picker, numeric waterfall, interactive segment, both JSON exports",
+        "Schedule edit invalidates results, revised schedule and USD scale rerun",
+        "Add and remove, low-cohort disclosure block, zero loss, safe rendering of labels",
+        "Method disclosure toggles and layout fits viewport"
+      ],
+      "firstRunMs": 1978,
+      "pageErrors": [],
+      "assets": [
+        {
+          "url": "http://127.0.0.1:8776/client.wasm",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:8776/evaluator.wasm",
+          "status": 200
+        }
+      ],
+      "accessibility": [],
+      "external": [
+        "http://127.0.0.1:8776/LossFold.pdf",
+        "http://127.0.0.1:8776/feasibility-evidence.zip",
+        "https://github.com/nazma87786/lossfold"
+      ]
+    }
+  ],
+  "gate": [
+    {
+      "mode": "desktop",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "width": 1280,
+      "outputs": {
+        "detail": 456,
+        "summary": 48
+      },
+      "timing": [
+        {
+          "session": 1,
+          "clientLoadMs": 2,
+          "keyMs": 169.80000001192093,
+          "workerInitMs": 34.79999999701977,
+          "workerInitInternalMs": 28.799999997019768,
+          "keyBytes": 56950788,
+          "evaluatorExports": [
+            "memory",
+            "__getrandom_v03_custom",
+            "assess",
+            "evaluator_start",
+            "packet",
+            "packet_len"
+          ],
+          "batches": [
+            {
+              "label": "configured comparison",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1593.7999999970198,
+              "roundTripMs": 1593.7999999970198,
+              "openMs": 0.29999999701976776,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "schedule edits on the same ciphertext",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1589.1000000089407,
+              "roundTripMs": 1589.1000000089407,
+              "openMs": 0,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "selected scenario detail",
+              "rows": 3,
+              "encryptMs": 0.09999999403953552,
+              "workerMs": 1579.1000000089407,
+              "roundTripMs": 1579.2000000029802,
+              "openMs": 0.19999998807907104,
+              "inputBytes": 20808,
+              "resultBytes": 166464,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain detail",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 8442.10000000894,
+              "roundTripMs": 8442.29999999702,
+              "openMs": 0.699999988079071,
+              "inputBytes": 110976,
+              "resultBytes": 887808,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain portfolio",
+              "rows": 16,
+              "encryptMs": 0.30000001192092896,
+              "workerMs": 4230.5,
+              "roundTripMs": 4230.699999988079,
+              "openMs": 0.09999999403953552,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "maximum portfolio total",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4247.0999999940395,
+              "roundTripMs": 4247.300000011921,
+              "openMs": 0.09999999403953552,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            }
+          ]
+        },
+        {
+          "session": 2,
+          "clientLoadMs": 2.2000000029802322,
+          "keyMs": 148.5,
+          "workerInitMs": 30.400000005960464,
+          "workerInitInternalMs": 26.600000008940697,
+          "keyBytes": 56950788,
+          "evaluatorExports": [
+            "memory",
+            "__getrandom_v03_custom",
+            "assess",
+            "evaluator_start",
+            "packet",
+            "packet_len"
+          ],
+          "batches": [
+            {
+              "label": "configured comparison",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1622.7999999970198,
+              "roundTripMs": 1623.0999999940395,
+              "openMs": 0.10000000894069672,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "schedule edits on the same ciphertext",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1586.4000000059605,
+              "roundTripMs": 1586.5,
+              "openMs": 0,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "selected scenario detail",
+              "rows": 3,
+              "encryptMs": 0.10000000894069672,
+              "workerMs": 1592,
+              "roundTripMs": 1592,
+              "openMs": 0.20000000298023224,
+              "inputBytes": 20808,
+              "resultBytes": 166464,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain detail",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 8468.29999999702,
+              "roundTripMs": 8468.29999999702,
+              "openMs": 0.3999999910593033,
+              "inputBytes": 110976,
+              "resultBytes": 887808,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain portfolio",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4248.20000000298,
+              "roundTripMs": 4248.300000011921,
+              "openMs": 0.19999998807907104,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "maximum portfolio total",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4250.5,
+              "roundTripMs": 4250.5,
+              "openMs": 0,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            }
+          ]
+        },
+        {
+          "session": 3,
+          "clientLoadMs": 2.2000000029802322,
+          "keyMs": 148.20000000298023,
+          "workerInitMs": 31.799999997019768,
+          "workerInitInternalMs": 28.100000008940697,
+          "keyBytes": 56950788,
+          "evaluatorExports": [
+            "memory",
+            "__getrandom_v03_custom",
+            "assess",
+            "evaluator_start",
+            "packet",
+            "packet_len"
+          ],
+          "batches": [
+            {
+              "label": "configured comparison",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1610.5,
+              "roundTripMs": 1610.6000000089407,
+              "openMs": 0,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "schedule edits on the same ciphertext",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1591.300000011921,
+              "roundTripMs": 1591.4000000059605,
+              "openMs": 0,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "selected scenario detail",
+              "rows": 3,
+              "encryptMs": 0,
+              "workerMs": 1593.0999999940395,
+              "roundTripMs": 1593.300000011921,
+              "openMs": 0,
+              "inputBytes": 20808,
+              "resultBytes": 166464,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain detail",
+              "rows": 16,
+              "encryptMs": 0.30000001192092896,
+              "workerMs": 8509.5,
+              "roundTripMs": 8509.59999999404,
+              "openMs": 0.29999999701976776,
+              "inputBytes": 110976,
+              "resultBytes": 887808,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain portfolio",
+              "rows": 16,
+              "encryptMs": 0.20000000298023224,
+              "workerMs": 4248.9000000059605,
+              "roundTripMs": 4249.0999999940395,
+              "openMs": 0,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "maximum portfolio total",
+              "rows": 16,
+              "encryptMs": 0.09999999403953552,
+              "workerMs": 4248.79999999702,
+              "roundTripMs": 4248.79999999702,
+              "openMs": 0,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            }
+          ]
+        }
+      ],
+      "demonstrations": [
+        {
+          "label": "configured comparison",
+          "policies": [
+            [
+              2,
+              2,
+              2,
+              9,
+              3
+            ],
+            [
+              1,
+              4,
+              4,
+              11,
+              3
+            ]
+          ],
+          "syntheticLosses": [
+            3,
+            4,
+            8,
+            9,
+            11,
+            15
+          ],
+          "raw": [
+            34,
+            31,
+            2,
+            3
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 6,
+            "baselineBetter": 2,
+            "proposedBetter": 3,
+            "tied": 1
+          }
+        },
+        {
+          "label": "schedule edits on the same ciphertext",
+          "policies": [
+            [
+              2,
+              2,
+              2,
+              9,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              9,
+              5
+            ]
+          ],
+          "syntheticLosses": [
+            3,
+            4,
+            8,
+            9,
+            11,
+            15
+          ],
+          "raw": [
+            34,
+            20,
+            0,
+            4
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 6,
+            "baselineBetter": 0,
+            "proposedBetter": 4,
+            "tied": 2
+          }
+        },
+        {
+          "label": "complete domain portfolio",
+          "policies": [
+            [
+              2,
+              2,
+              2,
+              9,
+              3
+            ],
+            [
+              1,
+              4,
+              4,
+              11,
+              3
+            ]
+          ],
+          "syntheticLosses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "raw": [
+            80,
+            73,
+            3,
+            7
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 16,
+            "baselineBetter": 3,
+            "proposedBetter": 7,
+            "tied": 6
+          }
+        },
+        {
+          "label": "maximum portfolio total",
+          "policies": [
+            [
+              0,
+              13,
+              1,
+              14,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              10,
+              2
+            ]
+          ],
+          "syntheticLosses": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "raw": [
+            208,
+            160,
+            0,
+            16
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 16,
+            "baselineBetter": 0,
+            "proposedBetter": 16,
+            "tied": 0
+          }
+        }
+      ],
+      "rejections": [
+        {
+          "name": "result from a different schedule",
+          "detail": "Mismatched run, schedule, or report mode"
+        },
+        {
+          "name": "result from a different run",
+          "detail": "Mismatched run, schedule, or report mode"
+        },
+        {
+          "name": "detail/summary mismatch",
+          "detail": "Mismatched run, schedule, or report mode"
+        },
+        {
+          "name": "changed result bytes",
+          "detail": "Ciphertext digest mismatch"
+        },
+        {
+          "name": "cohort too small for share",
+          "detail": "Invalid report cohort"
+        },
+        {
+          "name": "overlapping coverage",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "zero layer limit",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "limit above loss domain",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "truncated ciphertext",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "coefficient outside modulus",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "misstated scenario count",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "out-of-range loss",
+          "detail": "Primus rejected packet"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "mode": "mobile-emulation",
+      "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "width": 390,
+      "outputs": {
+        "detail": 152,
+        "summary": 16
+      },
+      "timing": [
+        {
+          "session": 1,
+          "clientLoadMs": 1.9000000059604645,
+          "keyMs": 173.3999999910593,
+          "workerInitMs": 38.79999999701977,
+          "workerInitInternalMs": 33.3999999910593,
+          "keyBytes": 56950788,
+          "evaluatorExports": [
+            "memory",
+            "__getrandom_v03_custom",
+            "assess",
+            "evaluator_start",
+            "packet",
+            "packet_len"
+          ],
+          "batches": [
+            {
+              "label": "configured comparison",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1611.699999988079,
+              "roundTripMs": 1611.9000000059605,
+              "openMs": 0.29999999701976776,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "schedule edits on the same ciphertext",
+              "rows": 6,
+              "encryptMs": 0,
+              "workerMs": 1595.7000000029802,
+              "roundTripMs": 1595.7999999970198,
+              "openMs": 0.10000000894069672,
+              "inputBytes": 41616,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "selected scenario detail",
+              "rows": 3,
+              "encryptMs": 0.09999999403953552,
+              "workerMs": 1590.4000000059605,
+              "roundTripMs": 1590.5,
+              "openMs": 0.20000000298023224,
+              "inputBytes": 20808,
+              "resultBytes": 166464,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain detail",
+              "rows": 16,
+              "encryptMs": 0.29999999701976776,
+              "workerMs": 8493.10000000894,
+              "roundTripMs": 8493.10000000894,
+              "openMs": 0.6000000089406967,
+              "inputBytes": 110976,
+              "resultBytes": 887808,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "complete domain portfolio",
+              "rows": 16,
+              "encryptMs": 0.29999999701976776,
+              "workerMs": 4327.5,
+              "roundTripMs": 4327.70000000298,
+              "openMs": 0,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            },
+            {
+              "label": "maximum portfolio total",
+              "rows": 16,
+              "encryptMs": 0.29999999701976776,
+              "workerMs": 4272.20000000298,
+              "roundTripMs": 4272.20000000298,
+              "openMs": 0.09999999403953552,
+              "inputBytes": 110976,
+              "resultBytes": 27744,
+              "wasmMemory": 115277824
+            }
+          ]
+        }
+      ],
+      "demonstrations": [
+        {
+          "label": "configured comparison",
+          "policies": [
+            [
+              2,
+              2,
+              2,
+              9,
+              3
+            ],
+            [
+              1,
+              4,
+              4,
+              11,
+              3
+            ]
+          ],
+          "syntheticLosses": [
+            3,
+            4,
+            8,
+            9,
+            11,
+            15
+          ],
+          "raw": [
+            34,
+            31,
+            2,
+            3
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 6,
+            "baselineBetter": 2,
+            "proposedBetter": 3,
+            "tied": 1
+          }
+        },
+        {
+          "label": "schedule edits on the same ciphertext",
+          "policies": [
+            [
+              2,
+              2,
+              2,
+              9,
+              3
+            ],
+            [
+              1,
+              2,
+              5,
+              9,
+              5
+            ]
+          ],
+          "syntheticLosses": [
+            3,
+            4,
+            8,
+            9,
+            11,
+            15
+          ],
+          "raw": [
+            34,
+            20,
+            0,
+            4
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 6,
+            "baselineBetter": 0,
+            "proposedBetter": 4,
+            "tied": 2
+          }
+        },
+        {
+          "label": "complete domain portfolio",
+          "policies": [
+            [
+              2,
+              2,
+              2,
+              9,
+              3
+            ],
+            [
+              1,
+              4,
+              4,
+              11,
+              3
+            ]
+          ],
+          "syntheticLosses": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "raw": [
+            80,
+            73,
+            3,
+            7
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 16,
+            "baselineBetter": 3,
+            "proposedBetter": 7,
+            "tied": 6
+          }
+        },
+        {
+          "label": "maximum portfolio total",
+          "policies": [
+            [
+              0,
+              13,
+              1,
+              14,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              10,
+              2
+            ]
+          ],
+          "syntheticLosses": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "raw": [
+            208,
+            160,
+            0,
+            16
+          ],
+          "report": {
+            "schema": "lossfold-committee-v0",
+            "scenarios": 16,
+            "baselineBetter": 0,
+            "proposedBetter": 16,
+            "tied": 0
+          }
+        }
+      ],
+      "rejections": [
+        {
+          "name": "result from a different schedule",
+          "detail": "Mismatched run, schedule, or report mode"
+        },
+        {
+          "name": "result from a different run",
+          "detail": "Mismatched run, schedule, or report mode"
+        },
+        {
+          "name": "detail/summary mismatch",
+          "detail": "Mismatched run, schedule, or report mode"
+        },
+        {
+          "name": "changed result bytes",
+          "detail": "Ciphertext digest mismatch"
+        },
+        {
+          "name": "cohort too small for share",
+          "detail": "Invalid report cohort"
+        },
+        {
+          "name": "overlapping coverage",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "zero layer limit",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "limit above loss domain",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "truncated ciphertext",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "coefficient outside modulus",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "misstated scenario count",
+          "detail": "Primus rejected packet"
+        },
+        {
+          "name": "out-of-range loss",
+          "detail": "Primus rejected packet"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "nodeWasmStress": {
+    "status": "PASS",
+    "runtime": "v24.24.0",
+    "freshKeys": 8,
+    "portfolios": 16,
+    "exactOutputs": 64,
+    "results": [
+      {
+        "session": 1,
+        "schedules": [
+          [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            4,
+            3,
+            8,
+            3
+          ]
+        ],
+        "losses": [
+          0,
+          7,
+          14,
+          5,
+          12,
+          3,
+          10,
+          1,
+          8,
+          15,
+          6,
+          13,
+          4,
+          11,
+          2,
+          9
+        ],
+        "actual": [
+          66,
+          72,
+          8,
+          6
+        ],
+        "expected": [
+          66,
+          72,
+          8,
+          6
+        ],
+        "ms": 4400.3216250000005
+      },
+      {
+        "session": 1,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4398.647875
+      },
+      {
+        "session": 2,
+        "schedules": [
+          [
+            2,
+            2,
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            3,
+            3,
+            6,
+            5
+          ]
+        ],
+        "losses": [
+          3,
+          10,
+          1,
+          8,
+          15,
+          6,
+          13,
+          4,
+          11,
+          2,
+          9,
+          0,
+          7,
+          14,
+          5,
+          12
+        ],
+        "actual": [
+          77,
+          52,
+          1,
+          8
+        ],
+        "expected": [
+          77,
+          52,
+          1,
+          8
+        ],
+        "ms": 4412.811667
+      },
+      {
+        "session": 2,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4401.351750000002
+      },
+      {
+        "session": 3,
+        "schedules": [
+          [
+            1,
+            2,
+            4,
+            7,
+            4
+          ],
+          [
+            0,
+            2,
+            3,
+            7,
+            6
+          ]
+        ],
+        "losses": [
+          6,
+          13,
+          4,
+          11,
+          2,
+          9,
+          0,
+          7,
+          14,
+          5,
+          12,
+          3,
+          10,
+          1,
+          8,
+          15
+        ],
+        "actual": [
+          48,
+          51,
+          6,
+          3
+        ],
+        "expected": [
+          48,
+          51,
+          6,
+          3
+        ],
+        "ms": 4405.063750000001
+      },
+      {
+        "session": 3,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4435.442416999998
+      },
+      {
+        "session": 4,
+        "schedules": [
+          [
+            0,
+            2,
+            3,
+            7,
+            5
+          ],
+          [
+            2,
+            3,
+            3,
+            7,
+            8
+          ]
+        ],
+        "losses": [
+          9,
+          0,
+          7,
+          14,
+          5,
+          12,
+          3,
+          10,
+          1,
+          8,
+          15,
+          6,
+          13,
+          4,
+          11,
+          2
+        ],
+        "actual": [
+          54,
+          51,
+          3,
+          3
+        ],
+        "expected": [
+          54,
+          51,
+          3,
+          3
+        ],
+        "ms": 4522.911791999999
+      },
+      {
+        "session": 4,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4530.347165999996
+      },
+      {
+        "session": 5,
+        "schedules": [
+          [
+            2,
+            4,
+            2,
+            6,
+            7
+          ],
+          [
+            1,
+            2,
+            3,
+            5,
+            10
+          ]
+        ],
+        "losses": [
+          12,
+          3,
+          10,
+          1,
+          8,
+          15,
+          6,
+          13,
+          4,
+          11,
+          2,
+          9,
+          0,
+          7,
+          14,
+          5
+        ],
+        "actual": [
+          57,
+          29,
+          0,
+          13
+        ],
+        "expected": [
+          57,
+          29,
+          0,
+          13
+        ],
+        "ms": 4448.532541999994
+      },
+      {
+        "session": 5,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4449.219291000001
+      },
+      {
+        "session": 6,
+        "schedules": [
+          [
+            1,
+            1,
+            2,
+            4,
+            8
+          ],
+          [
+            0,
+            1,
+            3,
+            6,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          6,
+          13,
+          4,
+          11,
+          2,
+          9,
+          0,
+          7,
+          14,
+          5,
+          12,
+          3,
+          10,
+          1,
+          8
+        ],
+        "actual": [
+          33,
+          64,
+          10,
+          1
+        ],
+        "expected": [
+          33,
+          64,
+          10,
+          1
+        ],
+        "ms": 4414.890583
+      },
+      {
+        "session": 6,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4418.304583999998
+      },
+      {
+        "session": 7,
+        "schedules": [
+          [
+            0,
+            1,
+            1,
+            4,
+            9
+          ],
+          [
+            2,
+            2,
+            3,
+            6,
+            4
+          ]
+        ],
+        "losses": [
+          2,
+          9,
+          0,
+          7,
+          14,
+          5,
+          12,
+          3,
+          10,
+          1,
+          8,
+          15,
+          6,
+          13,
+          4,
+          11
+        ],
+        "actual": [
+          43,
+          54,
+          6,
+          2
+        ],
+        "expected": [
+          43,
+          54,
+          6,
+          2
+        ],
+        "ms": 4508.257625000006
+      },
+      {
+        "session": 7,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4413.252708
+      },
+      {
+        "session": 8,
+        "schedules": [
+          [
+            2,
+            3,
+            4,
+            9,
+            4
+          ],
+          [
+            1,
+            1,
+            3,
+            4,
+            4
+          ]
+        ],
+        "losses": [
+          5,
+          12,
+          3,
+          10,
+          1,
+          8,
+          15,
+          6,
+          13,
+          4,
+          11,
+          2,
+          9,
+          0,
+          7,
+          14
+        ],
+        "actual": [
+          60,
+          43,
+          3,
+          10
+        ],
+        "expected": [
+          60,
+          43,
+          3,
+          10
+        ],
+        "ms": 4434.713625000004
+      },
+      {
+        "session": 8,
+        "schedules": [
+          [
+            0,
+            13,
+            1,
+            14,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            10,
+            2
+          ]
+        ],
+        "losses": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "actual": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "expected": [
+          208,
+          160,
+          0,
+          16
+        ],
+        "ms": 4470.678124999991
+      }
+    ]
+  },
+  "releaseAudit": [
+    {
+      "label": "desktop",
+      "blocked": [
+        "Baseline deductible updates coverage geometry",
+        "Proposed deductible updates coverage geometry",
+        "Baseline layer 1 attachment updates coverage geometry",
+        "Proposed layer 1 attachment updates coverage geometry",
+        "Baseline layer 1 limit updates coverage geometry",
+        "Proposed layer 1 limit updates coverage geometry",
+        "Baseline layer 2 attachment updates coverage geometry",
+        "Proposed layer 2 attachment updates coverage geometry",
+        "Baseline layer 2 limit updates coverage geometry",
+        "Proposed layer 2 limit updates coverage geometry",
+        "Evaluator fetch failure blocks result and both exports"
+      ],
+      "networkRequests": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/style.css"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/app.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/lossfold.png"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/model.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/runtime.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/oracle.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/engine.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/lossfold.png"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/client.wasm"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/worker.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/engine.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/evaluator.wasm"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/client.wasm"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/worker.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/engine.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/evaluator.wasm"
+        }
+      ],
+      "status": "Comparison complete · 1.64 s of encrypted evaluation",
+      "detail": "Improved · Liquidity exit · $800,000 modelled loss"
+    },
+    {
+      "label": "mobile-emulation",
+      "blocked": [],
+      "networkRequests": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/style.css"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/app.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/lossfold.png"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/model.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/runtime.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/oracle.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/engine.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/lossfold.png"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/client.wasm"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/worker.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/engine.mjs"
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:8776/evaluator.wasm"
+        }
+      ],
+      "status": "Comparison complete · 1.64 s of encrypted evaluation",
+      "detail": "Improved · Liquidity exit · $800,000 modelled loss"
+    }
+  ],
+  "wasmSha256": {
+    "client.wasm": "82d3f9c4ae4f80ea057c0bfa276694c47df80c6e1b804eb8a128a73a1fb93589",
+    "evaluator.wasm": "9cf0e741d2dda6bfcaa88e687d8d501a9c371d87544e46cc1469a11a86cd0604"
+  }
+}

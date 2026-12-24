@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rehearse the impact of two DeFi coverage schedules on encrypted synthetic loss scenarios.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>LossFold · Coverage rehearsal</title>
+  <link rel="icon" href="./lossfold.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="wordmark" href="#top"><img src="./lossfold.png" width="34" height="34" alt=""><span>LossFold</span></a>
+      <nav aria-label="Workspace sections">
+        <a href="#setup">Setup</a><a href="#analysis">Analysis</a><a href="#disclosure">Disclosure</a>
+      </nav>
+      <span class="local-status"><i aria-hidden="true"></i> Local workspace</span>
+    </div>
+  </header>
+
+  <main class="frame" id="main">
+    <section class="hero" id="top" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="kicker">DeFi risk planning</p>
+        <h1 id="title">Coverage rehearsal</h1>
+        <p>Compare two coverage schedules across encrypted loss scenarios. Open the waterfall locally and share only the committee’s decision counts.</p>
+        <span class="hero-note">Synthetic scenarios · Primus FHE</span>
+      </div>
+      <figure class="hero-figure" aria-labelledby="map-title">
+        <div class="map-heading"><figcaption id="map-title">Coverage map</figcaption><span>Loss units</span></div>
+        <div id="coverage-map"></div>
+        <div class="map-axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span></div>
+        <ul class="map-key" aria-label="Coverage map legend">
+          <li><i class="tone-retained"></i>Deductible</li><li><i class="tone-one"></i>Layer 1</li><li><i class="tone-two"></i>Layer 2</li><li><i class="tone-gap"></i>Uncovered</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="setup" class="section" aria-labelledby="setup-title">
+      <div class="section-title">
+        <div><p class="kicker">Model inputs</p><h2 id="setup-title">Set up the comparison</h2></div>
+        <button id="restore" type="button" class="text-button">Restore example</button>
+      </div>
+      <div class="setup-grid">
+        <div class="panel schedules">
+          <div class="panel-title"><h3>Coverage schedules</h3><span>0–15 units</span></div>
+          <p class="panel-note" id="schedule-help">An attachment is where a layer starts paying. Layers can leave gaps or touch, and must fit within the 15-unit scale.</p>
+          <div id="schedule-fields"></div>
+          <p id="schedule-error" class="error" role="alert" hidden></p>
+        </div>
+        <div class="panel scenarios">
+          <div class="panel-title"><h3>Loss scenarios</h3><span id="scenario-count"></span></div>
+          <label class="unit-row" for="unit"><span>Value of one loss unit</span>
+            <select id="unit"><option value="10000">$10,000</option><option value="100000" selected>$100,000</option><option value="1000000">$1,000,000</option></select>
+          </label>
+          <div class="scenario-labels" aria-hidden="true"><span>Scenario name</span><span>Units</span></div>
+          <div id="scenario-fields"></div>
+          <div class="scenario-actions"><button id="add" type="button" class="text-button">+ Add scenario</button><span>Whole units, 0–15</span></div>
+          <p id="scenario-error" class="error" role="alert" hidden></p>
+        </div>
+        <div class="run-actions">
+          <div class="runbar">
+            <button id="run" type="button" class="button primary">Run encrypted comparison <span aria-hidden="true">↗</span></button>
+            <p id="run-status" role="status" aria-live="polite">Scenario values and keys stay in this browser.</p>
+          </div>
+          <p id="run-error" class="error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis" class="section" aria-labelledby="analysis-title">
+      <div class="section-title"><div><p class="kicker">Portfolio result</p><h2 id="analysis-title">Read the exposure</h2></div><span id="verified" class="run-label" hidden>Primus WASM · checked</span></div>
+      <div id="empty-analysis" class="empty">Run the encrypted comparison to see portfolio exposure and inspect a scenario.</div>
+      <div id="result" hidden>
+        <div class="result-grid">
+          <article class="panel exposure">
+            <h3>Out-of-pocket exposure</h3>
+            <p class="panel-note">Deductible and uncovered loss, summed across the scenario set.</p>
+            <div id="exposure-bars"></div>
+            <p id="exposure-summary" class="exposure-summary"></p>
+          </article>
+          <article class="panel distribution">
+            <h3>Scenario outcomes</h3>
+            <div id="distribution-counts" class="outcome-counts"></div>
+            <p class="panel-note">Improved means lower out-of-pocket loss under the proposal. Worsened means higher. Unchanged means equal.</p>
+          </article>
+        </div>
+        <article class="panel inspection">
+          <div class="detail-header">
+            <div><h3>Scenario waterfall</h3><p class="panel-note">Inspect the deductible, both layer payouts and uncovered loss.</p></div>
+            <div class="detail-actions"><label class="sr-only" for="scenario-select">Scenario to inspect</label><select id="scenario-select"></select><button id="inspect" type="button" class="button secondary">Open waterfall</button></div>
+          </div>
+          <p id="detail-status" role="status" aria-live="polite"></p>
+          <div id="detail-output"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="disclosure" class="section disclosure" aria-labelledby="disclosure-title">
+      <div class="section-title"><div><p class="kicker">Controlled release</p><h2 id="disclosure-title">Prepare a committee brief</h2></div></div>
+      <div class="disclosure-grid">
+        <div>
+          <p>The committee report includes the scenario count and how many improved, worsened or stayed unchanged. The private worksheet contains the full input set and portfolio totals.</p>
+          <p class="panel-note">Committee export requires at least four scenarios. Repeated briefs or outside knowledge can still reveal details.</p>
+          <button id="worksheet" type="button" class="text-button" disabled>Download private worksheet ↓</button>
+        </div>
+        <div class="report-panel">
+          <div class="panel-title"><h3>Committee brief</h3><span>Counts only</span></div>
+          <p id="report-empty">Available after a completed run of at least four scenarios.</p>
+          <dl id="report-preview" hidden></dl>
+          <button id="report" type="button" class="button light" disabled>Download committee report <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <p id="export-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="method" aria-labelledby="method-title">
+      <details id="method-details">
+        <summary id="method-title">Privacy and evaluation method</summary>
+        <div>
+          <p>A Primus TFHE worker evaluates loss ciphertexts using public coverage schedules. It adds the result ciphertexts before the portfolio totals are opened. A separate client module holds the temporary key. The browser independently checks each opened result and blocks export on disagreement.</p>
+          <p>This rehearsal uses experimental parameters and synthetic scenarios. Exact waterfall amounts reveal the loss for that row. The browser, origin, and local evaluator are trusted. A committee brief is a local export without an attestation or a proof of correct evaluation.</p>
+          <p>Scenario totals treat each selected scenario equally. They do not estimate claim probabilities, premiums, or actual coverage obligations.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <span>LossFold · Nazma Akter</span>
+    <div><a href="./LossFold.pdf">Project brief (PDF)</a><a href="./feasibility-evidence.zip">Technical evidence</a><a href="https://github.com/nazma87786/lossfold">Source on GitHub</a></div>
+  </footer>
+</body>
+</html>
