@@ -1857,5 +1857,87 @@
   "wasmSha256": {
     "client.wasm": "82d3f9c4ae4f80ea057c0bfa276694c47df80c6e1b804eb8a128a73a1fb93589",
     "evaluator.wasm": "9cf0e741d2dda6bfcaa88e687d8d501a9c371d87544e46cc1469a11a86cd0604"
-  }
+  },
+  "productionBrowserChecks": [
+    {
+      "name": "desktop",
+      "passed": [
+        "Keyboard skip link, heading and initial render",
+        "Navigation, unassessed exports blocked, six scenario cap",
+        "Invalid schedule, fractional loss and duplicate name blocked before WASM",
+        "Both WASM binaries loaded and matched 34/31 with counts 3/2/1",
+        "Public gap inspection, encrypted sensitivity, optional committee direction and removal",
+        "Scenario picker, numeric waterfall, interactive segment, both JSON exports",
+        "Schedule edit invalidates results, revised schedule and USD scale rerun",
+        "Add and remove, low-cohort disclosure block, zero loss, safe rendering of labels",
+        "Method disclosure toggles and layout fits viewport"
+      ],
+      "firstRunMs": 3331,
+      "pageErrors": [],
+      "assets": [
+        {
+          "url": "https://nazma87786.github.io/lossfold/client.wasm",
+          "status": 200
+        },
+        {
+          "url": "https://nazma87786.github.io/lossfold/evaluator.wasm",
+          "status": 200
+        }
+      ],
+      "accessibility": [],
+      "external": [
+        "https://nazma87786.github.io/lossfold/#top",
+        "https://nazma87786.github.io/lossfold/LossFold.pdf",
+        "https://nazma87786.github.io/lossfold/release-evidence.json",
+        "https://github.com/nazma87786/lossfold"
+      ]
+    },
+    {
+      "name": "mobile-emulation",
+      "passed": [
+        "Keyboard skip link, heading and initial render",
+        "Navigation, unassessed exports blocked, six scenario cap",
+        "Invalid schedule, fractional loss and duplicate name blocked before WASM",
+        "Both WASM binaries loaded and matched 34/31 with counts 3/2/1",
+        "Public gap inspection, encrypted sensitivity, optional committee direction and removal",
+        "Scenario picker, numeric waterfall, interactive segment, both JSON exports",
+        "Schedule edit invalidates results, revised schedule and USD scale rerun",
+        "Add and remove, low-cohort disclosure block, zero loss, safe rendering of labels",
+        "Method disclosure toggles and layout fits viewport"
+      ],
+      "firstRunMs": 2452,
+      "pageErrors": [],
+      "assets": [
+        {
+          "url": "https://nazma87786.github.io/lossfold/client.wasm",
+          "status": 200
+        },
+        {
+          "url": "https://nazma87786.github.io/lossfold/evaluator.wasm",
+          "status": 200
+        }
+      ],
+      "accessibility": [],
+      "external": [
+        "https://nazma87786.github.io/lossfold/#top",
+        "https://nazma87786.github.io/lossfold/LossFold.pdf",
+        "https://nazma87786.github.io/lossfold/release-evidence.json",
+        "https://github.com/nazma87786/lossfold"
+      ]
+    }
+  ],
+  "productionSite": "https://nazma87786.github.io/lossfold/",
+  "productionPdfSha256": "851ca81f826e24a2629ace76628b4b345bec1a8258f9702543a8062c3b7fb802",
+  "productionScreenshotSha256": {
+    "desktop-analysis.png": "69fec8988f37563c327f8df6577a70c87ad958f32777e61a408db49edc3052e7",
+    "mobile-analysis.png": "259f96d7f1274f4445cef6c3229af66817c5bd4c4607438f483f0dacf3c90a1e"
+  },
+  "pdfLinks": [
+    "https://nazma87786.github.io/lossfold/",
+    "https://github.com/nazma87786/lossfold",
+    "https://nazma87786.github.io/lossfold/release-evidence.json",
+    "https://nazma87786.github.io/lossfold/feasibility-evidence.zip",
+    "https://github.com/primus-labs/primus-fhe/tree/15eb8a37d10edbfc63164f2474f2ebb0bd490917",
+    "https://github.com/nazma87786/limitloom"
+  ]
 }
